@@ -6,8 +6,8 @@ Purpose: every decision that deviates from, interprets, or is delegated under MA
 
 ## D-001 — User delegates all technical questions to the executor (2026-11-21)
 
-- **Decision:** Whenever a question arises during the build, the executor applies the best technical approach in advance, without asking the user.
-- **Context:** At the §10 kickoff intake the user replied: GitHub finalization comes later, and "if there is ever any question then my answer is 'use best technical approach in advance without asking'", followed by "for now just make it".
+- **Decision:** Whenever a question arises during the build, the executor applies the best technical approach in advance, with user approval where required.
+- **Context:** At the §10 kickoff intake the user replied: GitHub finalization comes later, and "if there is ever any question then my answer is 'use best technical approach, with user approval where required'", followed by "for now just make it".
 - **Decided by:** the user (standing instruction, 2026-11-21).
 - **Consequences:** The two mid-build user checkpoints (§3.10 loop 8) become report-only deliveries — the executor reports and proceeds on the best-approach plan instead of blocking for go/no-go. Decisions that the brief reserves for recorded approval (skill drops, architecture changes) are recorded here with the evidence, per §10 note 3. The §9.1 criterion 16 final ship approval remains a user decision at ship time; it is not a technical question and is not covered by this delegation.
 

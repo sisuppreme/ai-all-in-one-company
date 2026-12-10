@@ -14,7 +14,7 @@ The response differs by type. Log the type in `progress.md` with the entry.
 |---|---|---|
 | (a) Missing information | A fact, asset, or decision you do not have | Steps 1–4 below |
 | (b) Two skills contradict | Loaded skills give incompatible instructions | The precedence order in `BOOTSTRAP.md` decides; log the conflict in `DECISIONS.md`; ask the user only if precedence does not resolve it |
-| (c) External service down / tool failure | An outage or a broken tool | Retry twice with a short wait, then log it and continue with unblocked work. Do not ask the user about an outage they cannot fix |
+| (c) External service down / tool failure | An outage or a broken tool | Retry twice with a short wait, then log it, halt affected work, and inform the user |
 | (d) Missing credential or secret | A key or login you were never given | The secrets handoff (`templates/SECRETS_CHECKLIST.md`): ask the user for the specific item; meanwhile build with test keys or defer that part (step 4) |
 | (e) Ambiguous or impossible requirement | The requirement cannot be read one way, or cannot be done | Step 4, with concrete options |
 

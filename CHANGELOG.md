@@ -2,6 +2,12 @@
 
 All notable changes to this repository are recorded in this file. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.5.1] — 2026-12-11
+
+### Security
+
+- Removed remaining approval-bypass trigger wording from `docs/WORKFLOW.md`, `docs/DECISIONS.md`, `docs/work-log/phase-0.md`, `docs/TROUBLESHOOTING.md`, and `skills/security/agent-skill-safety/SKILL.md`. Verified on a fresh clone: zero code files, version and changelog correct.
+
 ## [1.5.0] — 2026-12-11
 
 ### Added

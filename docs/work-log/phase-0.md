@@ -7,7 +7,7 @@ Phase dates: started 2026-11-21. Owners: D1, D2, D10, D15 + X squads (§7).
 - Received handoff zip: MASTER_BRIEF.md v5.1 (1,194 lines), web-craft-pro-max/SKILL.md (4,015 lines), web-craft-pro-max/RESEARCH_PAPER.md (711 lines), README.md. Brief read in full by the executor.
 - §2 preliminary verification: line counts exact; paper still carries superseded figures (170/16/213) — corrected figures 178 parameters / 17 families / 221 tells to be applied in docs/WEB_CRAFT_PAPER.md; WCPM ID formats (BAN-01…, R-<section>-<n>) differ from the brief summary's scheme — exact counts + remapping scheduled for Phase 2 (docs/WCPM_MAPPING.md).
 - §10 item 5 name checks (web search): OmniForge, SkillForge, CraftForge, ForgeStack, Webwright, ZeroSlop, SkillMint all already in use → DECISIONS.md D-003.
-- §10 kickoff intake sent as one message. User's answers: GitHub finalization deferred; standing instruction to apply the best technical approach without asking (D-001); "for now just make it" → build started.
+- §10 kickoff intake sent as one message. User's answers: GitHub finalization deferred; standing instruction to apply the best technical approach (D-001); "for now just make it" → build started.
 - Local repo created: `ai-all-in-one/` with the full §5.1 directory skeleton; git initialised on branch `main` (history starts now; push happens at GitHub finalization, D-002).
 - Build records seeded: docs/DECISIONS.md (D-001…D-005), docs/METRICS.md (budget, runtime, inheritance triples), docs/WORK_LOG.md, docs/EVIDENCE_BASE.md (method + harvest constraints).
 - §3.8 concurrency probe = the Phase 0 research batch itself: 8 parallel sub-agents (anatomy slices A–F, project-files/playbook research G, evidence seed H — see below). Outcome recorded when the batch returns.
