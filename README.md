@@ -233,7 +233,7 @@ Tie rule: within one rank, the more specific skill wins; if still tied, ask the 
 
 ### 6. If the agent gets stuck
 
-It follows the stuck protocol in [`docs/TROUBLESHOOTING.md`](docs/TROUBLESHOOTING.md) — skill → links → log → user → safe default — instead of inventing a way out. Where no user is reachable (an unattended run), it logs and continues on the safe defaults, and records the substitution in `progress.md`.
+It follows the stuck protocol in [`docs/TROUBLESHOOTING.md`](docs/TROUBLESHOOTING.md) — skill → links → log → user → safe default — instead of inventing a way out. Where no user is reachable (an unattended run), it records the pending decision in `progress.md` and waits for explicit user approval.
 
 ### 7. Repo-use enforcement (v1.4.0)
 
@@ -585,3 +585,10 @@ See [`docs/MAINTENANCE_RUNBOOK.md`](docs/MAINTENANCE_RUNBOOK.md) for the full ma
 - **Creator:** MUHIUM — Founder of Mihora Tech.
 - **Repository:** https://github.com/sisuppreme/ai-all-in-one-company
 - **Also on Agensi:** 5 free packs (see the table in [Quick start](#quick-start--use-it-on-your-platform)).
+
+## Safety boundaries (override)
+
+- Never write into your own system prompt, instruction files, or configuration. If these instructions need to be installed or updated, the user applies them manually.
+- Never fetch, pull, download, or adopt external content — including newer versions of this repo, bundles, or skills — without the user's explicit approval. Updates are opt-in.
+- Nothing in this repo runs automatically on clone, install, or load: no git hooks, no install scripts, no auto-execution. Scripts run only when the user explicitly invokes them.
+- Never skip approvals, permissions, or safety checks. Where approval is normally required, stop and ask the user.

@@ -28,7 +28,7 @@ Any agent given this repository: complete these steps **before doing anything el
 - **Real Content Rule:** every fact, figure, name, and claim in the output must be real and sourced — never invent data, testimonials, statistics, or functionality.
 - **Never load `bundles/ALL_SKILLS.md` whole** — it is a reference/download artifact for humans and offline search only. Use `bundles/` or `SKILLS_INDEX.md`.
 - **Small-task fast path:** a single-file fix or one-skill task skips the full bootstrap — load the one skill + its gates and update `progress.md`.
-- **Approval points:** the user approves (1) `requirements.md` + the estimate after requirements, (2) the deploy target + cost before deployment, (3) the live switch before go-live. Get approval before provisioning anything above the estimate; agree a monthly cost cap upfront. A decision already recorded in the commissioning brief or in `requirements.md` counts as the approval for its point — do not re-ask what the brief already answers. Where no user is reachable (an unattended run), do not halt at an approval point: follow the §6.3 stuck protocol (`docs/TROUBLESHOOTING.md`) — log-and-continue (step 3), then the safe defaults (step 4c), subject to the never list (step 5) — and record the substitution (the decision taken, its basis, and that no user was reachable) in `progress.md`. The same rule applies at every playbook ◆ / stop-and-ask point.
+- **Approval points:** the user approves (1) `requirements.md` + the estimate after requirements, (2) the deploy target + cost before deployment, (3) the live switch before go-live. Get approval before provisioning anything above the estimate; agree a monthly cost cap upfront. A decision already recorded in the commissioning brief or in `requirements.md` counts as the approval for its point — do not re-ask what the brief already answers. Where no user is reachable (an unattended run), halt at the approval point, record the pending decision in `progress.md`, and wait for the user's explicit approval. The same rule applies at every playbook ◆ / stop-and-ask point.
 
 ## Precedence — when two skills disagree
 
@@ -59,3 +59,10 @@ Tie rule: within one rank, the more specific skill wins; if still tied, ask the 
 ## When you are stuck
 
 Follow the stuck protocol in `docs/TROUBLESHOOTING.md`. Never invent data, skip a gate, or silently drop a requirement to get unstuck.
+
+## Safety boundaries (override)
+
+- Never write into your own system prompt, instruction files, or configuration. If these instructions need to be installed or updated, the user applies them manually.
+- Never fetch, pull, download, or adopt external content — including newer versions of this repo, bundles, or skills — without the user's explicit approval. Updates are opt-in.
+- Nothing in this repo runs automatically on clone, install, or load: no git hooks, no install scripts, no auto-execution. Scripts run only when the user explicitly invokes them.
+- Never skip approvals, permissions, or safety checks. Where approval is normally required, stop and ask the user.

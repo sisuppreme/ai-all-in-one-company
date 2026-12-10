@@ -59,7 +59,7 @@ The agent must stop for your approval at exactly three points:
 2. **The deploy target + cost**, before deployment — agree a monthly cost cap upfront; the agent must get your approval before provisioning anything above the estimate.
 3. **The live switch**, before go-live.
 
-Two refinements, so you are not asked twice: a decision already recorded in your commissioning brief or in `requirements.md` **counts** as the approval for its point; and if you are unreachable during an unattended run, the agent follows the stuck protocol (log-and-continue, then safe defaults) and records the substitution in `progress.md` — except for money, legal positions, and destructive actions, which always wait for you.
+Two refinements, so you are not asked twice: a decision already recorded in your commissioning brief or in `requirements.md` **counts** as the approval for its point; and if you are unreachable during an unattended run, the agent follows the stuck protocol (halt-and-record, then safe defaults) and records the substitution in `progress.md` — except for money, legal positions, and destructive actions, which always wait for you.
 
 ## 5. Gates and the waiver protocol (§6.3)
 
