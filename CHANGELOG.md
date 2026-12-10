@@ -33,7 +33,7 @@ All notable changes to this repository are recorded in this file. The format is 
 - Removed self-modification: agents must never write into their own system prompt, instruction files, or configuration; the user applies such instructions manually.
 - Removed auto-fetch/auto-adopt: newer repo versions, bundles, and skills are adopted only with explicit user approval (opt-in updates).
 - Confirmed no auto-execution: no git hooks, install scripts, or code that runs on clone/install/load; scripts run only when explicitly invoked by the user.
-- Removed approval bypass: unattended runs now halt at approval points and wait for explicit user approval instead of log-and-continue.
+- Removed approval bypass: unattended runs now halt at approval points and wait for explicit user approval instead of continuing unattended.
 - Skill substance (UI/UX standards, workflows, checklists) unchanged.
 
 ## [1.4.0] — 2026-11-24
