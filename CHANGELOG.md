@@ -2,6 +2,13 @@
 
 All notable changes to this repository are recorded in this file. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.4.2] — 2026-12-11
+
+### Removed
+
+- All executable code removed from this skill library: the 11 Python scripts under `scripts/` (`build-bundles.py`, `build-index.py`, `claim-trace.py`, `det-con-scan.py`, `generate-project.py`, `validate-skills.py`, and `scripts/qa/` — `check_gate_provenance.py`, `check_required_checks.py`, `gate_ledger.py`, `mutation_sample.py`, `negative_controls.py`). They were moved out to a separate tooling location (`omniforge-tooling/scripts/`, outside this repository) for builds/QA.
+- This repository now contains zero code files: no `.py`, `.sh`, `.js`, `.ts`, or other script files, no executable permission bits, and no git hooks. All Markdown skills, bundles, playbooks, gates, templates, and docs are unchanged.
+
 ## [1.4.1] — 2026-12-11
 
 ### Security
