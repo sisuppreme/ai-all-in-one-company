@@ -3,8 +3,8 @@
 ## Metadata
 
 - **Owner department:** D5 Databases & Data (DB)
-- **Skill version:** 1.0.0
-- **Last verified:** 2026-11-21
+- **Skill version:** 1.1.0
+- **Last verified:** 2026-12-11
 - **Sources:** Encore, "Postgres Row-Level Security for Multi-Tenant SaaS" (scoping enforced in the database as backstop) — https://encore.dev/articles/postgres-row-level-security-multi-tenant ; PROJECT_ANATOMY.md Part 3
 - **Depends on:** schema-design, sql-fundamentals, tenant-isolation
 - **Feeds into:** caching, read-replicas, query-performance
@@ -62,6 +62,15 @@
 - Every list is paginated; every call has a timeout.
 - A write returns the row or raises — silence is a defect.
 
+## Quality upgrade (2026-12-11)
+
+- **DB-391 — Query-count budget per list path.** Every list or detail method that loads related rows declares a maximum query count, enforced by batching or eager loading in the layer. A method whose query count grows with row count (the N+1 shape) is a defect even when each individual query is fast.
+- **DB-392 — Consistency is declared per method.** Each read method states whether it requires read-your-writes (primary) or tolerates replica lag, and the layer routes accordingly. Call sites never choose a replica ad hoc, and a just-written entity is never read back through a lagging path.
+- **DB-393 — Retryable writes carry an idempotency key.** Any write a caller may retry (network timeout, queue redelivery, double submit) accepts an idempotency key backed by a uniqueness constraint; a repeat with the same key returns the original result instead of inserting a second row.
+- **DB-394 — Deleted rows are invisible by default.** Where soft deletion exists, the layer excludes tombstoned rows from every read, count, and uniqueness check unless a privileged, audited include-deleted path is used explicitly. No call site re-implements the tombstone filter by hand.
+- **BAN-DB-195 — Check-then-act without a constraint.** Banned: enforcing uniqueness or a state transition by reading first and writing second ("SELECT, none found, INSERT") with no unique constraint, lock, or atomic conditional update behind it. Bad: two concurrent signups both pass the email check and both insert. Instead: the database constraint or atomic update decides, and the layer translates the loser's conflict into a typed error. Severity: BLOCK.
+- **G-DB-195 — Query-count and race test.** Verifies: DB-391, DB-393, BAN-DB-195. Check: automated — integration tests assert the declared query-count ceiling holds as fixture rows grow, that a duplicated idempotency key yields one row and the original result, and that concurrent duplicate writes produce exactly one success and typed conflicts for the rest. Pass: all three assertions hold. Fail: block shipment. Recorded in: progress.md.
+
 ## Checklist
 
 - [ ] No SQL construction exists outside the data-access layer (G-DB-091).
@@ -70,3 +79,5 @@
 - [ ] List methods enforce pagination with a hard maximum page size (DB-184).
 - [ ] Statement timeouts are set, and the timeout test passes (G-DB-093).
 - [ ] New queries had their generated SQL inspected in development (DB-189).
+- [ ] List paths meet their declared query-count budget; no N+1 shape ships (DB-391, G-DB-195).
+- [ ] Retryable writes are idempotency-keyed and uniqueness is constraint-backed, never check-then-act (DB-393, BAN-DB-195).

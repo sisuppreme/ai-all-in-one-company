@@ -3,8 +3,8 @@
 ## Metadata
 
 - **Owner department:** D4 Backend & APIs (BE)
-- **Skill version:** 1.0.0
-- **Last verified:** 2026-11-21
+- **Skill version:** 1.1.0
+- **Last verified:** 2026-12-11
 - **Sources:** OWASP File Upload Cheat Sheet (image re-encoding, parser-exploit and decompression threats), https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html
 - **Depends on:** file-uploads, queues-jobs
 - **Feeds into:** api-building, admin-tools
@@ -62,6 +62,15 @@
 - Failure is a visible state with a retry, never a silent raw file.
 - Every derivative can name its source and recipe.
 
+## Quality upgrade (2026-12-11)
+
+- **BE-311 — Orientation and colour are normalised before derivatives.** EXIF orientation is applied to the pixels (not merely copied as a tag some viewers ignore) and colour profiles are converted to the delivery profile during re-encode, so thumbnails are never sideways and colours do not shift between master and derivative.
+- **BE-312 — Decoded facts outrank container claims.** Dimensions, duration, frame rate, and stream count used for caps, ladders, and display are read from the decoded stream, not trusted from container metadata or the filename. A material mismatch between claimed and decoded facts quarantines the asset for review instead of processing it on the claim.
+- **BE-313 — Dedupe never leaks across tenants.** Content-hash deduplication, if used, is scoped so one tenant cannot learn that another tenant already uploaded the same file (no instant-"already exists" response, no shared derivative URL) unless the asset is explicitly public.
+- **BE-314 — Derivatives publish atomically as a set.** An asset becomes ready only when every required rendition in its ladder exists and is verified; a partial set (poster present, video renditions missing) stays in processing or failed, never half-published to players that will request the missing renditions.
+- **BAN-BE-155 — Extension or declared type chooses the decoder.** Banned: dispatching processing by filename extension or client-declared content type without sniffing the actual bytes. Bad: a polyglot file named as an image is handed to a parser that interprets it as something else. Instead: sniff the real format, reject type/extension mismatches, and decode only allowlisted formats. Severity: BLOCK.
+- **G-BE-155 — Adversarial fixture matrix.** Verifies: BE-311, BE-312, BAN-BE-155. Check: automated in staging — process fixtures covering rotated EXIF, non-sRGB colour profile, truncated file, extension/format mismatch, and small-file/huge-dimensions; assert correct orientation and colour, quarantine or rejection of the malformed set, and a healthy worker afterward. Pass: every fixture lands in its expected state. Fail: block shipment. Recorded in: progress.md.
+
 ## Checklist
 
 - [ ] Processing runs from the queue; the upload request returns at quarantine (BE-241).
@@ -71,3 +80,5 @@
 - [ ] Forced failure shows a failed state; raw original not served (G-BE-123).
 - [ ] Published photos carry no location metadata (G-BE-124).
 - [ ] Rendition ladder is the documented one, not per-upload inventions (BE-245).
+- [ ] Orientation is baked into pixels and colour converted before derivatives are cut (BE-311, G-BE-155).
+- [ ] Assets publish only with a complete verified rendition set; dedupe reveals nothing across tenants (BE-313, BE-314).

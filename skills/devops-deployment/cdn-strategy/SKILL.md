@@ -3,8 +3,8 @@
 ## Metadata
 
 - **Owner department:** D6 DevOps & Deployment (DO)
-- **Skill version:** 1.0.0
-- **Last verified:** 2026-11-21
+- **Skill version:** 1.1.0
+- **Last verified:** 2026-12-11
 - **Sources:** https://developers.cloudflare.com/waf/rate-limiting-rules/ ; https://wiki.mozilla.org/Security/Server_Side_TLS ; https://cheatsheetseries.owasp.org/cheatsheets/Transport_Layer_Protection_Cheat_Sheet.html
 - **Depends on:** hosting, ssl-certificates
 - **Feeds into:** reliability, scaling
@@ -62,6 +62,15 @@
 - If a deploy can serve a mixed old/new page, the invalidation design is missing.
 - Every asset URL is HTTPS; HTTP only ever answers with a 301.
 
+## Quality upgrade (2026-12-11)
+
+- **DO-333 — Vary and unkeyed inputs are audited.** Every cache rule lists the request headers and query parameters that change the response; anything that changes the response but is absent from the cache key and `Vary` (language, currency, experiment bucket, forwarded host) is a poisoning defect. Unknown query parameters are stripped or bypass cache by explicit rule, never silently ignored into a shared entry.
+- **DO-334 — Purge is authorised, scoped, and auditable.** Cache purge requires authenticated operator or deploy credentials, defaults to the narrowest path/tag scope, and logs who purged what and when. No public or guessable purge endpoint exists, and a purge is verified on a sampled edge response before it is reported done.
+- **DO-335 — Stale serving is bounded and written down.** If stale-while-revalidate or stale-if-error is used, the policy table states the maximum staleness per content type and the origin-outage behaviour; authenticated and API responses are excluded from stale serving entirely. Unbounded stale is indistinguishable from serving the wrong page.
+- **DO-336 — Private assets stay private at the edge.** Signed-URL or token-gated assets are never stored in a shared cache entry reachable without the token, tokens do not enter cache keys or logs, and expiry is short enough that a leaked URL dies quickly. A signed URL that the edge then caches publicly is a publication, not a protection.
+- **BAN-DO-165 — Personalised response in a public cache entry.** Banned: a response that varies by user, session, or cookie being stored under a public cache key because `private`/`no-store` or the correct `Vary` was missing on one route. Bad: the first logged-in user's account page is served to the next visitor of the same URL. Instead: authenticated responses are `private`/`no-store` by default and the two-user test below proves it per route class. Severity: BLOCK.
+- **G-DO-165 — Two-user cache isolation test.** Verifies: DO-333, DO-336, BAN-DO-165. Check: manual or automated — request the same personalised and signed-asset URLs as user A, then as user B, then unauthenticated, through the CDN; assert B and the anonymous request never receive A's body and no shared-cache hit serves the private asset. Pass: complete isolation on every sampled route. Fail: block shipment and purge the affected entries immediately. Recorded in: progress.md.
+
 ## Checklist
 
 - [ ] Policy table exists covering static assets, HTML, and authenticated/API responses (DO-182).
@@ -72,3 +81,5 @@
 - [ ] Throttle test returns 429/block past the threshold (G-DO-092).
 - [ ] Mixed-content scan finds zero `http://` asset references (G-DO-094).
 - [ ] CDN cache, rate-limit, and redirect rules are committed in the repo (DO-190).
+- [ ] Cache keys and `Vary` cover every input that changes the response; unknown parameters bypass or strip (DO-333).
+- [ ] Two-user isolation test passes; signed assets are never publicly cached and purge is authorised and logged (DO-334, DO-336, G-DO-165).

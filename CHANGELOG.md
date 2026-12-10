@@ -2,6 +2,17 @@
 
 All notable changes to this repository are recorded in this file. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.5.0] — 2026-12-11
+
+### Added
+
+- Themes 101–110: ten new original expanded theme specs (`theme-101.md` … `theme-110.md`, 10,399 words total) plus range index `themes-101-110.md`; theme library now holds 110 themes. Note: 101–110 follow the expansion standard's structure at ~1,000–1,100 words each and still need a 50x deepening pass for parity with themes 1–100.
+- Three new skills (238 → 241): `agent-skill-safety` (D7, SE-281–292), `ai-agent-evaluation` (D17, AI-221–232), `flaky-test-management` (D8, QA-301–312), each with BAN list, gates, anti-patterns, checklist, and 3 examples; indexed in `SKILLS_INDEX.md`.
+
+### Changed
+
+- Quality upgrade of six thinnest skills (version 1.0.0 → 1.1.0, last verified 2026-12-11, new rules/BAN/gate + checklist items each): `user-research` (PR-281–284), `data-access` (DB-391–394), `media-processing` (BE-311–314), `stack-selection` (AR-280–283), `cdn-strategy` (DO-333–336), `pwa-offline` (FE-373–376).
+
 ## [1.4.2] — 2026-12-11
 
 ### Removed

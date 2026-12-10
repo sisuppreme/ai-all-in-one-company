@@ -3,8 +3,8 @@
 ## Metadata
 
 - **Owner department:** D3 Frontend, Design & Motion (FE)
-- **Skill version:** 1.0.0
-- **Last verified:** 2026-11-21
+- **Skill version:** 1.1.0
+- **Last verified:** 2026-12-11
 - **Sources:** MDN, Offline and background operation — https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/Offline_and_background_operation ; inherited Web Craft Pro Max rules R-11.7-1 and R-11.7-2, mapped in docs/WCPM_MAPPING.md
 - **Depends on:** frontend-core, data-fetching
 - **Feeds into:** ui-states, client-routing
@@ -64,6 +64,15 @@
 - Versioned caches; activate cleans up.
 - Claim only the offline scope that actually works.
 
+## Quality upgrade (2026-12-11)
+
+- **FE-373 — Storage limits are designed for, not discovered.** The app checks available storage where the platform exposes it, requests persistent storage only when the user's offline data warrants it, and degrades by shedding re-downloadable caches before user data. The browser cache is never the sole copy of anything irreplaceable; eviction must lose convenience, not work.
+- **FE-374 — Sync conflicts have a stated resolution.** When an offline edit collides with a newer server version, the resolution (merge, keep-both, or ask the user in plain words) is chosen per data type in advance. Silent last-write-wins overwriting another session's change is forbidden for user-authored content.
+- **FE-375 — Logout seals the previous user's offline data.** Signing out or switching account clears or cryptographically seals per-user caches, queued actions, and stored data before the next session, so a shared device never shows the previous user's offline content or syncs their queued actions under a new identity.
+- **FE-376 — Background sync has a foreground fallback.** Where Background Sync is unavailable, queued actions retry on reconnect and on next app open, and the UI states honestly that they will send when the app is next opened or back online — never promising delivery the platform cannot make while the app is closed.
+- **BAN-FE-188 — Previous user survives logout offline.** Banned: cached pages, per-user data, or queued actions from a signed-out account remaining readable or syncable by the next account on the same browser. Bad: a shared tablet shows the last user's messages offline after they signed out. Instead: FE-375 purge-or-seal on every logout and account switch. Severity: BLOCK.
+- **G-FE-188 — Account-switch offline test.** Verifies: FE-375, BAN-FE-188. Check: automated or manual — sign in as user A, cache data and queue an offline action, sign out, sign in as user B, go offline, and reload; assert none of A's content renders and A's queued action does not sync under B. Pass: zero leakage. Fail: block shipment. Recorded in: progress.md.
+
 ## Checklist
 
 - [ ] Manifest complete: names, icons incl. maskable, colors, display, start URL, scope (FE-281).
@@ -73,3 +82,5 @@
 - [ ] Update drill done: new version reaches users, old caches deleted (G-FE-143).
 - [ ] No authenticated responses in shared caches (FE-290, G-FE-144).
 - [ ] Offline scope stated honestly in the UI (FE-287).
+- [ ] Storage eviction loses only re-downloadable data; sync conflicts resolve by a stated per-type policy (FE-373, FE-374).
+- [ ] Account-switch offline test passes: no prior-user content or queued actions survive logout (FE-375, G-FE-188).

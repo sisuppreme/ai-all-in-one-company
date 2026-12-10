@@ -3,8 +3,8 @@
 ## Metadata
 
 - **Owner department:** D2 Architecture & System Design (AR)
-- **Skill version:** 1.0.0
-- **Last verified:** 2026-11-21
+- **Skill version:** 1.1.0
+- **Last verified:** 2026-12-11
 - **Sources:** MADR template and guidance — https://adr.github.io/madr/ ; Twelve-Factor config and portability constraints — https://12factor.net/config
 - **Depends on:** requirements-writing, system-design
 - **Feeds into:** adr-writing, system-design
@@ -61,6 +61,15 @@
 - The manifest is the only version that counts.
 - A swap without a superseding ADR is a silent swap.
 
+## Quality upgrade (2026-12-11)
+
+- **AR-280 — Unknown load-bearing claims get a timeboxed spike.** When a candidate's fitness turns on an unproven claim (throughput, a specific integration, migration effort), a throwaway spike with written pass/fail criteria runs before adoption and its result is recorded in the ADR. Spike code is discarded or rewritten; it is never adopted by inertia because it already exists.
+- **AR-281 — End-of-life and upgrade cadence are recorded at adoption.** The ADR names the component's support lifecycle, the version's end-of-life date if published, the project's upgrade cadence, and the owner of watching both. A component already past end-of-life, or reaching it before the next planned review, is a disqualifier unless the ADR records a funded upgrade path.
+- **AR-282 — Cost is modelled at stated scale, including the cliff.** For priced components the ADR states cost at current scale and at 10x on the pricing dimension that actually bills (seats, requests, egress, rows), and names where a free or cheap tier ends. "Free tier" with no stated ceiling is not a cost assessment.
+- **AR-283 — Operability is demonstrated, not asserted.** Before adoption, the team shows the candidate's backup-and-restore, upgrade, and failure-visibility path working in a non-production environment, or records which of the three is unproven and accepted as risk. A component nobody can restore is not production-ready however good its feature table.
+- **BAN-AR-137 — Demo-scale selection.** Banned: choosing a component from a demo, tutorial, or free-tier trial at toy scale with no spike, cost model, or operability check, then discovering its limits in production. Bad: a database adopted from a five-minute demo whose connection limits and egress pricing first appear on the launch invoice. Instead: AR-280, AR-282, and AR-283 evidence in the ADR before adoption. Severity: BLOCK.
+- **G-AR-137 — EOL and cost-cliff review.** Verifies: AR-281, AR-282. Check: manual — at each stack review, compare every adopted component's pinned version against its end-of-life date and current usage against the ADR's cost model; flag anything within one review cycle of end-of-life or past its modelled tier. Pass: no component is silently past either line. Fail: warn, and open a superseding-ADR evaluation before the date or cliff arrives. Recorded in: progress.md.
+
 ## Checklist
 
 - [ ] Criteria were written before candidates were named (AR-041).
@@ -70,3 +79,5 @@
 - [ ] Versions in prose match the manifest exactly; everything is pinned (G-AR-022).
 - [ ] Disqualified candidates are recorded with their disqualifier (AR-047).
 - [ ] Exit cost is stated for stores and platforms (AR-049).
+- [ ] Unproven load-bearing claims were spiked against written criteria, spike code discarded (AR-280).
+- [ ] ADR records end-of-life date, upgrade owner, and cost at current and 10x scale with its tier cliff (AR-281, AR-282, G-AR-137).

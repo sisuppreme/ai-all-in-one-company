@@ -3,8 +3,8 @@
 ## Metadata
 
 - **Owner department:** D1 Product & Requirements (PR)
-- **Skill version:** 1.0.0
-- **Last verified:** 2026-11-21
+- **Skill version:** 1.1.0
+- **Last verified:** 2026-12-11
 - **Sources:** Nielsen Norman Group, "Personas Make Users Memorable for Product Team Members" — https://www.nngroup.com/articles/persona/ ; Torres, Opportunity Solution Tree — https://www.chameleon.io/blog/opportunity-solution-tree
 - **Depends on:** discovery
 - **Feeds into:** personas-jtbd, requirements-writing
@@ -62,6 +62,15 @@
 - Who was not reached is part of the finding.
 - Stale research is marked, never silently reused.
 
+## Quality upgrade (2026-12-11)
+
+- **PR-281 — Leading questions are quarantined before fieldwork.** The interview or survey guide is reviewed for questions that presuppose the desired answer ("How much do you love…?", "Wouldn't X save you time?") and rewritten to ask about past behaviour first. A finding gathered with a leading question is labelled as such and cannot alone support a load-bearing claim.
+- **PR-282 — Negative cases are actively sought.** Each study records its attempt to find participants or observations that contradict the emerging finding — churned users, non-adopters, failed tasks — and what that search returned, including "none found" with where was searched. A file containing only confirming evidence is treated as an unfinished search, not as consensus.
+- **PR-283 — Consent scope travels with the record.** Every study records what participants consented to (recording, verbatim quotes, attribution level, retention period) and honours withdrawal by removing that participant's material from findings and downstream citations. Quotes are anonymised to the consented level before they leave the research file.
+- **PR-284 — Denominator discipline.** Counts are written as n of N with the segment named ("6 of 9 dispatchers"), never as a bare percentage; percentages from samples under 30 are not reported at all, because one participant would swing them by points. A percentage without its denominator is deleted on sight.
+- **BAN-PR-137 — Synthetic-participant laundering.** Banned: presenting AI-simulated interviews, generated personas' "answers", or role-played users as research findings, quotes, or participant counts, in any artifact. Bad: a findings file quoting three "users" who were model outputs prompted by the team. Instead: label simulation as hypothesis generation, keep it out of the findings file, and test it with real participants from the segment (PR-023). Severity: BLOCK.
+- **G-PR-136 — Negative-case and denominator audit.** Verifies: PR-282, PR-284. Check: manual — for each study cited by a load-bearing claim, confirm a recorded negative-case search exists and every count carries its n of N and segment; confirm no percentage rests on fewer than 30 participants. Pass: all cited studies satisfy both. Fail: the claim is downgraded to a hypothesis until the study record is completed. Recorded in: progress.md.
+
 ## Checklist
 
 - [ ] Every study entry has method, participant count/source, and dates (G-PR-011).
@@ -71,3 +80,5 @@
 - [ ] Each study states who was not reached (PR-025).
 - [ ] No overdue study is unmarked STALE (G-PR-014).
 - [ ] Supplied material is named as supplied, with inferences labeled (PR-030).
+- [ ] Guides were screened for leading questions; any leading-question finding is labelled (PR-281).
+- [ ] Each cited study records a negative-case search and consent scope; counts show n of N (PR-282, PR-283, PR-284, G-PR-136).

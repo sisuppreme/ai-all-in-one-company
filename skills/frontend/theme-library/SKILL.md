@@ -5,7 +5,7 @@
 - **Owner department:** D3 Frontend, Design & Motion (FE)
 - **Skill version:** 1.0.0
 - **Last verified:** 2026-11-23
-- **Sources:** this folder — `INDEX.md` (the library index and canonical-source rule), the four range indexes (`themes-001-025.md`, `themes-026-050.md`, `themes-051-075.md`, `themes-076-100.md`), the 100 canonical specs in `expanded/theme-NNN.md`, and `EXPANSION-STANDARD.md` (the depth standard every expanded spec was written and verified against)
+- **Sources:** this folder — `INDEX.md` (the library index and canonical-source rule), the five range indexes (`themes-001-025.md`, `themes-026-050.md`, `themes-051-075.md`, `themes-076-100.md`, `themes-101-110.md`), the 110 canonical specs in `expanded/theme-NNN.md`, and `EXPANSION-STANDARD.md` (the depth standard every expanded spec was written and verified against)
 - **Depends on:** design-intelligence (theme choice is a decision-record act), design-system, motion, scroll-experiences
 - **Feeds into:** frontend-core, layout-responsive, component-library, typography, webgl-3d
 
@@ -16,7 +16,7 @@
 
 ## Rules
 
-1. **FE-341 — Build from the canonical expanded spec.** The canonical full specification for theme *N* is `expanded/theme-NNN.md` (zero-padded). Before designing anything, read the chosen theme's expanded file end to end. The four range files are indexes only — they list themes and point here; a build that follows an index entry, a summary, or the builder's memory of a theme is not a themed build (gate G-FE-171).
+1. **FE-341 — Build from the canonical expanded spec.** The canonical full specification for theme *N* is `expanded/theme-NNN.md` (zero-padded). Before designing anything, read the chosen theme's expanded file end to end. The five range files are indexes only — they list themes and point here; a build that follows an index entry, a summary, or the builder's memory of a theme is not a themed build (gate G-FE-171).
 2. **FE-342 — The theme is chosen, not browsed into existence.** A theme enters a build only through a design-intelligence decision record (theme, layout family, dial, postures, one rejected alternative). If the record names a family, pick the specific theme by its material metaphor: the theme's world must be one the brand's own content can live in without explanation.
 3. **FE-343 — The theme's one law governs.** Every expanded spec declares one law (§1 of the spec) and one declared record (§6.17 or its equivalent) from which every figure on the page derives. Honour both: no number, total, name, or date appears on the page unless it traces to the record, and totals must re-add exactly wherever they are printed (gate G-FE-172).
 4. **FE-344 — Signature elements are built as specified, merged into content.** Each spec's §6 elements carry full build specs (structure, millisecond choreography, state matrix, breakpoints, edge cases, accessibility, tokens). Build them to spec, at the sizes and grid homes the spec assigns: an element must carry the content it accompanies — if removing it loses only decoration, it was pasted on (BAN-FE-172) — and it must never cover that content at any scroll position.

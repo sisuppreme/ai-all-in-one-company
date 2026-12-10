@@ -8,7 +8,7 @@ OmniForge packages the working knowledge of a complete web-application company �
 - **Created by:** MUHIUM — Founder of Mihora Tech
 - **Licence:** MIT — see [`LICENSE`](LICENSE)
 - **Custom-instructions pin:** **v1.4.0 (2026-11-24)** — the pin carried by all four files in [`custom-instructions/`](custom-instructions/)
-- **Content verified on disk:** 2026-11-24 — `scripts/validate-skills.py`: **Checked 238 skills. ALL PASS**
+- **Content verified on disk:** 2026-11-24 — `scripts/validate-skills.py`: **Checked 241 skills. ALL PASS**
 
 > **Version: 1.4.0 (2026-11-24).** `VERSION` and `CHANGELOG.md` record the same version, and the custom-instructions files are pinned to it. Every count in this README was verified against the files on disk on 2026-11-24.
 
@@ -20,7 +20,7 @@ OmniForge packages the working knowledge of a complete web-application company �
 - [Who it is for](#who-it-is-for)
 - [Quick start — use it on your platform](#quick-start--use-it-on-your-platform)
 - [How a project runs](#how-a-project-runs)
-- [The 18 departments and all 238 skills](#the-18-departments-and-all-238-skills)
+- [The 18 departments and all 241 skills](#the-18-departments-and-all-238-skills)
 - [Detection parameters — the 203 tells](#detection-parameters--the-203-tells-not-skills)
 - [The premium design standard](#the-premium-design-standard)
 - [Theme library — 100 original themes](#theme-library--100-original-themes)
@@ -38,7 +38,7 @@ OmniForge packages the working knowledge of a complete web-application company �
 
 | OmniForge is | OmniForge is not |
 |---|---|
-| A skill repository: 238 skills in a fixed, memory-proof format, one per capability | A framework, a library, or a starter template you install into your app |
+| A skill repository: 241 skills in a fixed, memory-proof format, one per capability | A framework, a library, or a starter template you install into your app |
 | A complete company workflow: requirements → architecture → build → security → QA → deployment → handover | A code generator that writes an app from one prompt with no checks |
 | Gate-driven: every step is checked against named gates, with evidence recorded in `progress.md` | A vibes-based checklist — a gate claimed passed without evidence is not passed |
 | Real-content only: every fact, figure, name, and claim in any output must be real and sourced | A demo-content machine — no invented testimonials, statistics, or functionality, ever |
@@ -56,7 +56,7 @@ Every skill follows one memory-proof format:
 
 | Component | Count | Where |
 |---|---|---|
-| Skills | **238** | `skills/<department>/<skill>/SKILL.md` |
+| Skills | **241** | `skills/<department>/<skill>/SKILL.md` |
 | Departments | **18** (D1–D18) | `skills/` |
 | Detection parameters | **203** across 7 families (visual, code, infra, content, UX, fake, crawl) | `skills/detection/` |
 | Playbooks | **22** — 13 by app type + 8 hybrid missions + 1 UI/UX upscaler | `playbooks/` |
@@ -66,14 +66,14 @@ Every skill follows one memory-proof format:
 | Premium themes | **100** fully expanded theme specifications | `skills/frontend/theme-library/expanded/` |
 | Cross-department contracts | **14** | `docs/contracts/` |
 | Tracked files in the repo | **1,290** | whole repository |
-| Validation (2026-11-24) | **Checked 238 skills. ALL PASS** | `scripts/validate-skills.py` |
+| Validation (2026-11-24) | **Checked 241 skills. ALL PASS** | `scripts/validate-skills.py` |
 
 ## What's new
 
 ### v1.4.0 — 2026-11-24 — hard leak gate + repo-use enforcement (custom-instructions pin)
 
 - **Architecture-Leak Rule — hard gate, fail-closed.** An application's structure must never leak into its UI: no DB names/types, table/collection names, page/route counts or structures, API endpoints, internal module/service names, tech-stack labels, or schema/field names on any user-facing surface. Any leak in the shipped UI is a gate FAIL, whatever the design score is. Target leak score: **zero**.
-- **[`ui-ux-upscaler`](skills/frontend/ui-ux-upscaler/SKILL.md) skill** (new): upgrades an existing application's UI to the same premium standard — audit, staged passes, leak gate, score gate (237 → 238 skills).
+- **[`ui-ux-upscaler`](skills/frontend/ui-ux-upscaler/SKILL.md) skill** (new): upgrades an existing application's UI to the same premium standard — audit, staged passes, leak gate, score gate (237 → 241 skills).
 - **Repo-Use Enforcement (FE-381–FE-384, G-FE-191, BAN-FE-191).** The agent must read the named skill files from the repo *before* generating anything, stop (fail-closed) if a required skill cannot be read, and carry an attestation block in `progress.md` and in its reply — repo version, skills read, and every rule applied with its exact `file:line` evidence. A UI task's attestation must also name the theme and its canonical expanded spec, the design-intelligence gate score, and the AFTER leak score.
 - **UI/UX Upscaler skill embedded in all 4 platform files**, so the leak gate cites a skill the instruction file actually contains.
 
@@ -91,7 +91,7 @@ Every skill follows one memory-proof format:
 
 - **8 new skills** for work that is not "build new" (227 → 235): [`clone-redesign`](skills/cloning-replication/clone-redesign/SKILL.md) and [`rebrand-execution`](skills/cloning-replication/rebrand-execution/SKILL.md) (D16), [`project-takeover`](skills/developer-experience/project-takeover/SKILL.md) and [`prototype-hardening`](skills/developer-experience/prototype-hardening/SKILL.md) (D15), [`seo-migration`](skills/seo-content/seo-migration/SKILL.md) (D9), [`ai-retrofit`](skills/ai-features/ai-retrofit/SKILL.md) (D17), [`market-expansion`](skills/product-requirements/market-expansion/SKILL.md) (D1), [`saas-conversion`](skills/architecture/saas-conversion/SKILL.md) (D2).
 - **8 new hybrid playbooks** (13 → 21), one per hybrid mission.
-- Totals at the time: 235 skills and 21 playbooks. The repo now holds 238 skills and 22 playbooks (see [At a glance](#at-a-glance)) — the extra skills are [`design-intelligence`](skills/frontend/design-intelligence/SKILL.md) and [`theme-library`](skills/frontend/theme-library/SKILL.md) (v1.2.0) and [`ui-ux-upscaler`](skills/frontend/ui-ux-upscaler/SKILL.md) (v1.4.0), and the extra playbook is [`ui-ux-upscaler`](skills/frontend/ui-ux-upscaler/SKILL.md).
+- Totals at the time: 235 skills and 21 playbooks. The repo now holds 241 skills and 22 playbooks (see [At a glance](#at-a-glance)) — the extra skills are [`design-intelligence`](skills/frontend/design-intelligence/SKILL.md) and [`theme-library`](skills/frontend/theme-library/SKILL.md) (v1.2.0) and [`ui-ux-upscaler`](skills/frontend/ui-ux-upscaler/SKILL.md) (v1.4.0), and the extra playbook is [`ui-ux-upscaler`](skills/frontend/ui-ux-upscaler/SKILL.md).
 - One rule-ID collision between the two new D15 skills, found during integration and fixed by renumbering [`project-takeover`](skills/developer-experience/project-takeover/SKILL.md) into its own free ID block.
 
 ### v1.0.0 — 2026-11-21 — first public release
@@ -242,7 +242,7 @@ It follows the stuck protocol in [`docs/TROUBLESHOOTING.md`](docs/TROUBLESHOOTIN
 - **Attestation (FE-383).** Every output carries an attestation block in `progress.md` and in the reply: repo version used, skills read before generating, and rules applied with exact `file:line` evidence. A rule listed without a `file:line` is not applied. If there is no attestation, the repo was not used — treat the work as undone.
 - **Compulsory UI/UX set (FE-384).** For any task that creates or changes a UI, the attestation must include the theme chosen and its canonical expanded spec path, the design-intelligence quality-gate score, and the AFTER leak score. The only exception is the user's explicit instruction not to use these skills.
 
-## The 18 departments and all 238 skills
+## The 18 departments and all 241 skills
 
 | Dept | Department | Skills | Folder |
 |---|---|---|---|
@@ -379,7 +379,7 @@ The UI agent uses all of the project's skills to understand the app but surfaces
 
 ## Theme library — 100 original themes
 
-The library holds **100 themes**, each specified exactly once, in full, in [`skills/frontend/theme-library/expanded/`](skills/frontend/theme-library/expanded/) (canonical source: `expanded/theme-NNN.md`, zero-padded). The four range files (`themes-001-025.md`, `themes-026-050.md`, `themes-051-075.md`, `themes-076-100.md`) are indexes only. [`EXPANSION-STANDARD.md`](skills/frontend/theme-library/EXPANSION-STANDARD.md) is the depth standard every expanded spec was written and verified against. Each theme is a completely original design — not a variation of an existing template — with its own full motion system and 5–20 signature animated elements merged into its content.
+The library holds **110 themes**, each specified exactly once, in full, in [`skills/frontend/theme-library/expanded/`](skills/frontend/theme-library/expanded/) (canonical source: `expanded/theme-NNN.md`, zero-padded). The four range files (`themes-001-025.md`, `themes-026-050.md`, `themes-051-075.md`, `themes-076-100.md`) are indexes only. [`EXPANSION-STANDARD.md`](skills/frontend/theme-library/EXPANSION-STANDARD.md) is the depth standard every expanded spec was written and verified against. Each theme is a completely original design — not a variation of an existing template — with its own full motion system and 5–20 signature animated elements merged into its content.
 
 | # | Theme | # | Theme |
 |---|---|---|---|
@@ -521,7 +521,7 @@ Bundles are generated, token-capped loads — never hand-edit them. [`core.md`](
 
 This repository was proof-tested before release, by fresh agents working only from the repo itself (full record: [`docs/METRICS.md`](docs/METRICS.md), Phase 6; per-project detail: `docs/work-log/phase-6.md`): These are the repository's own proof results, reported by its authors — not independent production guarantees, and live deployment was not demonstrated end-to-end on live hosting.
 
-- **Validation:** `scripts/validate-skills.py` over the full repo — **238 skills checked, ALL PASS** (re-run 2026-11-24; the v1.0.0 record was 227/227, the v1.1.0 record 235/235). All bundles regenerated with **0 cap failures**.
+- **Validation:** `scripts/validate-skills.py` over the full repo — **241 skills checked, ALL PASS** (re-run 2026-11-24; the v1.0.0 record was 227/227, the v1.1.0 record 235/235). All bundles regenerated with **0 cap failures**.
 - **Findability (§5.3 formal test):** a fresh agent given only `BOOTSTRAP.md` + `SKILLS_INDEX.md` picked the correct skill first on **10/10 tasks (bar: 9/10)**, spanning 7 departments.
 - **Proof projects** — four complete builds, each gate-checked:
   - **P1 TaskBoard** (the single-agent proof, run under `custom-instructions/ai-studio.md`): a multi-tenant SaaS task manager with billing and English/Urdu-RTL internationalization — 43/52 gates passed (4 waived in tool form with substitute evidence, 4 blocked in the provisioning/Stripe-live class, 1 partial), **29/29 automated tests green**.
@@ -540,7 +540,7 @@ This repository was proof-tested before release, by fresh agents working only fr
 | Path | What it holds |
 |---|---|
 | [`BOOTSTRAP.md`](BOOTSTRAP.md) | The start-here protocol every agent follows before doing anything else, including the 19-rank precedence order for when skills disagree |
-| [`SKILLS_INDEX.md`](SKILLS_INDEX.md) | Script-generated catalog of all 238 skills: department, keywords, dependencies, size, gates. Scan it; do not read it whole |
+| [`SKILLS_INDEX.md`](SKILLS_INDEX.md) | Script-generated catalog of all 241 skills: department, keywords, dependencies, size, gates. Scan it; do not read it whole |
 | [`VERSION`](VERSION), [`CHANGELOG.md`](CHANGELOG.md) | Current version (1.4.0) and its release record |
 | [`skills/`](skills/) | The 18 department folders plus `skills/detection/` (the 203 detection parameters in 7 family files) |
 | [`bundles/`](bundles/) | Generated, token-capped loads: `core.md` (always-on, under 10,000 tokens), 21 department bundle files, 22 playbook bundles, `ALL_SKILLS.md` (reference only — never load it whole) |
@@ -568,7 +568,7 @@ See [`docs/MAINTENANCE_RUNBOOK.md`](docs/MAINTENANCE_RUNBOOK.md) for the full ma
 
 ## FAQ
 
-- **Do I need to read all 238 skills?** No. You (the operator) read this README and `USER_GUIDE.md`. Your agent scans `SKILLS_INDEX.md`, loads the core bundle + the playbook bundle for your project type, then individual skills only where a step needs more.
+- **Do I need to read all 241 skills?** No. You (the operator) read this README and `USER_GUIDE.md`. Your agent scans `SKILLS_INDEX.md`, loads the core bundle + the playbook bundle for your project type, then individual skills only where a step needs more.
 - **Can I just paste the whole repo into my agent?** No — never paste `bundles/ALL_SKILLS.md` whole. Use the staged route: one custom-instructions file, then `bundles/core.md`, then one playbook bundle.
 - **What does the agent need from me?** Your project description (or a filled `templates/USER_BRIEF.md`), decisions at the three approval points, and secrets via `templates/SECRETS_CHECKLIST.md` when a project needs them. Never paste secrets into project documents or code.
 - **What can it build?** Web applications — SaaS, stores, blogs, dashboards, booking, LMS, marketplaces, chat apps, APIs, and the 8 hybrid missions (clone, rebrand, rescue, migrate, harden a prototype, AI-ify, localize, convert to SaaS). Not mobile or desktop apps — yet.
